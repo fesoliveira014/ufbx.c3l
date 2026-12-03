@@ -1,7 +1,7 @@
 # ufbx.c3l
 
 C3 bindings for [ufbx](https://github.com/ufbx/ufbx), a single-file FBX, OBJ and MTL loader
-written in C. Module `ufbx`, package `ufbx`, C3 0.8.3.
+written in C. Module `ufbx`, package `ufbx`, C3 0.8.6.
 
 The raw layer is generated. `scripts/gen_bindings.py` runs upstream's own bindgen
 (`vendor/ufbx/bindgen`) and writes `src/ufbx.c3i` with every type, enum, constant, data global
