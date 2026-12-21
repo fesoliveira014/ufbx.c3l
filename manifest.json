@@ -2,6 +2,7 @@
   "provides": "ufbx",
   "sources": [ "src/**" ],
   "c-sources": [ "csrc/ufbx.c" ],
+  "cflags": "-O2",
   "targets": {
     "linux-x64": {
       "link-args": [],
