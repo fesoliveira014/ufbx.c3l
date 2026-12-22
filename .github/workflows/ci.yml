@@ -78,7 +78,8 @@ jobs:
             mkdir -p ~/tools
             curl -fsSL -o /tmp/c3.zip \
               "https://github.com/c3lang/c3c/releases/download/v${C3C_VERSION}/c3-windows.zip"
-            unzip -q /tmp/c3.zip -d ~/tools
+            # The runner image has no unzip.
+            (cd ~/tools && 7z x -y "$(cygpath -w /tmp/c3.zip)" > /dev/null)
           fi
           # fetch-sdk stores the MSVC link libraries under AppData; c3c looks beside its own binary.
           if [ ! -d ~/tools/c3/msvc_sdk ]; then
