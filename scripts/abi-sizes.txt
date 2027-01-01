@@ -27,7 +27,7 @@ ufbx_face_group 24 8
 ufbx_subdivision_weight_range 8 4
 ufbx_subdivision_weight 16 8
 ufbx_subdivision_result 96 8
-ufbx_mesh 1264 8
+ufbx_mesh 1280 8
 ufbx_light 224 8
 ufbx_coordinate_axes 12 4
 ufbx_camera 328 8
@@ -132,14 +132,14 @@ ufbx_baked_anim 104 8
 ufbx_thread_pool_info 4 4
 ufbx_thread_pool 40 8
 ufbx_thread_opts 56 8
-ufbx_load_opts 616 8
+ufbx_load_opts 624 8
 ufbx_evaluate_opts 192 8
 ufbx_prop_override_desc 80 8
 ufbx_anim_opts 160 8
 ufbx_bake_opts 256 8
 ufbx_tessellate_curve_opts 168 8
-ufbx_tessellate_surface_opts 176 8
-ufbx_subdivide_opts 208 8
+ufbx_tessellate_surface_opts 184 8
+ufbx_subdivide_opts 216 8
 ufbx_geometry_cache_opts 200 8
 ufbx_geometry_cache_data_opts 48 8
 ufbx_panic 144 8

@@ -88,3 +88,44 @@ fn void test_missing_file_faults() @test {
         assert(false, "expected a fault");
     }
 }
+
+fn void test_normal_weighting_on_unequal_triangles() @test {
+    // At the origin, the +Z face has triple the area and double the corner angle of the +Y face.
+    ufbx::Vec3[4] points = { {}, { .x = 1 }, { .y = 3 }, { .x = 1, .z = 1 } };
+    uint[6] indices = { 0, 1, 2, 0, 3, 1 };
+    ufbx::Face[2] faces = { { 0, 3 }, { 3, 3 } };
+    ufbx::Mesh mesh = { .num_indices = indices.len, .num_faces = faces.len, .faces = faces[..] };
+    ufbx::VertexVec3 positions = { .exists = true, .values = points[..], .indices = indices[..], .value_reals = 3 };
+    ufbx::NormalWeighting[4] modes = { AREA, ANGLE, ANGLE_AND_AREA, UNIFORM };
+    double[4] expected_ratios = { 3, 2, 6, 1 };
+
+    foreach (i, mode : modes) {
+        ufbx::Vec3[4] normals;
+        ufbx::compute_normals(
+            mesh: &mesh,
+            positions: &positions,
+            normal_indices: &indices[0],
+            num_normal_indices: indices.len,
+            normals: &normals[0],
+            num_normals: normals.len,
+            weighting: mode,
+        );
+        assert(normals[0].y > 0);
+        assert(math::abs(normals[0].z / normals[0].y - expected_ratios[i]) < POSITION_TOLERANCE);
+
+        ufbx::Panic panic;
+        ufbx::Vec3[4] checked;
+        ufbx::catch_compute_normals(
+            panic: &panic,
+            mesh: &mesh,
+            positions: &positions,
+            normal_indices: &indices[0],
+            num_normal_indices: indices.len,
+            normals: &checked[0],
+            num_normals: checked.len,
+            weighting: mode,
+        );
+        assert(!panic.did_panic);
+        foreach (j, component : checked[0].v) assert(component == normals[0].v[j]);
+    }
+}

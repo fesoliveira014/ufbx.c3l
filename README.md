@@ -1,7 +1,12 @@
 # ufbx.c3l
 
 C3 bindings for [ufbx](https://github.com/ufbx/ufbx), a single-file FBX, OBJ and MTL loader
-written in C. Module `ufbx`, package `ufbx`, C3 0.8.6.
+written in C. Module `ufbx`, package `ufbx`, C3 0.8.6, ufbx v0.25.0.
+
+When upgrading, rebuild against the new mesh and option layouts. Both `compute_normals` and
+`catch_compute_normals` now take a final `NormalWeighting` argument. Use `.AREA` to preserve
+the previous weighting. For smoothing groups, prefer `Mesh.face_smoothing_mask` over the
+deprecated `face_smoothing` field.
 
 The raw layer is generated. `scripts/gen_bindings.py` runs upstream's own bindgen
 (`vendor/ufbx/bindgen`) and writes `src/ufbx.c3i` with every type, enum, constant, data global
